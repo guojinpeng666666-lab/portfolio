@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>郭锦鹏 · 后端开发作品集</title>
+  <meta name="description" content="郭锦鹏（四川师范大学网络工程 2024 级 / 2028 届）后端开发与 LLM 应用方向个人实习作品集，包含 ArenaX、SmartDesk、PromptLab、RAGDesk、P6 项目实战与可验证实验数据。">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top-nav" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">郭锦鹏</a>
+      <nav aria-label="页面导航">
+        <ul class="nav-links">
+          <li><a href="#projects">精选项目</a></li>
+          <li><a href="#skills">技能</a></li>
+          <li><a href="#archive">实验档案</a></li>
+          <li><a href="#about">关于</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 头部：姓名、定位、价值主张、三个硬数字、到岗信息、联系方式 -->
+    <section class="hero" aria-label="个人简介">
+      <div class="hero-header">
+        <h1 class="hero-name">郭锦鹏</h1>
+        <p class="hero-role">四川师范大学 网络工程 2024 级（2028 届）· 后端开发 / LLM 应用方向</p>
+      </div>
+
+      <p class="hero-value">
+        独立交付过上线的实时系统，也做大模型应用的评测与落地——所有项目都附可验证的数据和报告。
+      </p>
+
+      <!-- 三个硬数字醒目数字条 -->
+      <div class="metrics-strip" aria-label="核心量化指标">
+        <div class="metric-item">
+          <div class="metric-value">3.18 ms</div>
+          <p class="metric-desc">实时竞答系统消息往返延迟 P95，已部署上线</p>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">61 次</div>
+          <p class="metric-desc">LLM 评测平台的真实网关调用（非演示数据）</p>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">3/3</div>
+          <p class="metric-desc">RAG 防幻觉冒烟实测：库内答对、域内库外拒答、完全库外拒答</p>
+        </div>
+      </div>
+
+      <div class="hero-meta">
+        <p class="availability">
+          <span class="meta-label">到岗信息</span>
+          <span>寒假可全职到岗（2027 年 1 月上旬起）· 成都 · 可外地租房</span>
+        </p>
+        <div class="contact-row">
+          <span class="meta-label">联系</span>
+          <div class="contact-links">
+            <a href="mailto:guojinpeng666666@gmail.com" class="contact-link">guojinpeng666666@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy="guojinpeng666666@gmail.com" aria-label="复制邮箱地址">复制邮箱</button>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://www.linkedin.com/in/jinpeng-guo-807a7543a" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn：linkedin.com/in/jinpeng-guo-807a7543a</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://github.com/guojinpeng666666-lab" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub：guojinpeng666666-lab</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精选项目：5 张单列大卡，严格按文案顺序 -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2 class="section-title">精选项目</h2>
+      </div>
+
+      <div class="project-list">
+        <!-- 项目 1：ArenaX -->
+        <article class="project-card">
+          <div class="project-header">
+            <span class="project-index">01</span>
+            <div class="project-title-group">
+              <h3 class="project-name">ArenaX</h3>
+              <p class="project-tagline">多人在线实时竞答平台</p>
+            </div>
+          </div>
+
+          <ul class="tech-tags" aria-label="技术栈">
+            <li>Python asyncio</li>
+            <li>WebSocket</li>
+            <li>Nginx 反向代理</li>
+            <li>HTTPS</li>
+          </ul>
+
+          <div class="project-details">
+            <div class="detail-block">
+              <h4>我做了什么</h4>
+              <p>独立完成设计、开发与部署上线。游戏大厅、多房间抢答、聊天、好友与私聊；服务端主动推送，抢答结果全房间同步。</p>
+            </div>
+            <div class="detail-block detail-metrics">
+              <h4>量化结果</h4>
+              <p>本地机器人压测 10–12 并发时，消息往返延迟 P50 1.47 ms / P95 3.18 ms / P99 3.56 ms，广播吞吐约 99.65 条/秒，错误率 0%，抢答竞态冲突 0%。</p>
+            </div>
+            <div class="detail-block detail-pitfall">
+              <h4>踩过的坑</h4>
+              <p>慢客户端会把广播队列堵死拖垮全场——给每个连接设有界队列做背压隔离、单包 1 MB 上限、消息幂等去重，慢端只堵自己不堵全局。（压测量级为本地环境，未做大规模并发压测，页面如实标注。）</p>
+            </div>
+          </div>
+
+          <div class="project-links">
+            <span class="links-label">链接：</span>
+            <a href="https://guojinpeng.dev" target="_blank" rel="noopener noreferrer" class="project-link">在线演示 https://guojinpeng.dev</a>
+          </div>
+        </article>
+
+        <!-- 项目 2：SmartDesk -->
+        <article class="project-card">
+          <div class="project-header">
+            <span class="project-index">02</span>
+            <div class="project-title-group">
+              <h3 class="project-name">SmartDesk</h3>
+              <p class="project-tagline">企业 IT 智能服务台</p>
+            </div>
+          </div>
+
+          <ul class="tech-tags" aria-label="技术栈">
+            <li>Spring Boot 3</li>
+            <li>MyBatis</li>
+            <li>MySQL</li>
+            <li>Redis</li>
+            <li>FastAPI</li>
+            <li>Chroma</li>
+            <li>本地 bge 向量模型</li>
+          </ul>
+
+          <div class="project-details">
+            <div class="detail-block">
+              <h4>我做了什么</h4>
+              <p>把 PromptLab、RAGDesk 两个 AI 原型产品化为完整的企业服务台系统：四角色 RBAC、工单状态机、SLA 时限管理与全程审计；Java 业务服务编排 Python AI 服务的四个节点（知识库问答、智能分诊、相似工单推荐、AI 回复草稿），每次 AI 调用留痕，超时可配置并自动降级。</p>
+            </div>
+            <div class="detail-block detail-metrics">
+              <h4>量化结果</h4>
+              <p>Java 15 项 + Python 16 项测试全过；智能分诊在 12 条评估集上首测准确率 83.3%，经三轮单变量归因实验定位两处规则缺陷，定点复测全部通过；问答缓存命中时 26 ms 返回（首次生成为秒级）；相似工单推荐全程本地向量检索，生成模型零调用（以调用日志计数核实）。</p>
+            </div>
+            <div class="detail-block detail-pitfall">
+              <h4>踩过的坑</h4>
+              <p>生成模型延迟常态在 40–80 秒，原定 10 秒超时会让问答全线降级——改为可配置超时并把降级路径逐条实测；防幻觉只靠相似度阈值拦不住擦边命中（0.362），最终靠生成侧二次拒答兜住，问答与草稿两个场景各实测一次。</p>
+            </div>
+          </div>
+
+          <div class="project-links">
+            <span class="links-label">链接：</span>
+            <a href="#" class="project-link link-pending" data-pending-repo="true">源码（GitHub，待建仓）</a>
+          </div>
+        </article>
+
+        <!-- 项目 3：PromptLab -->
+        <article class="project-card">
+          <div class="project-header">
+            <span class="project-index">03</span>
+            <div class="project-title-group">
+              <h3 class="project-name">PromptLab</h3>
+              <p class="project-tagline">提示词测试与评估平台</p>
+            </div>
+          </div>
+
+          <ul class="tech-tags" aria-label="技术栈">
+            <li>Python</li>
+            <li>asyncio 并发</li>
+            <li>Pydantic 校验</li>
+            <li>Jinja2 报告</li>
+            <li>pytest</li>
+          </ul>
+
+          <div class="project-details">
+            <div class="detail-block">
+              <h4>我做了什么</h4>
+              <p>在自建的本地大模型网关之上，批量运行「模型 × 提示词版本 × 测试用例」矩阵；四步校验器链自动判分（JSON 结构、分类枚举、摘要关键词、分类命中），生成通过率对比报告。</p>
+            </div>
+            <div class="detail-block detail-metrics">
+              <h4>量化结果</h4>
+              <p>累计 61 次真实调用；一轮 45 次横评（15 用例 × 3 模型）通过率 93.3%；双独立重试预算（网络错误与校验失败分开计数）由 12 项单测覆盖。</p>
+            </div>
+            <div class="detail-block detail-pitfall">
+              <h4>踩过的坑</h4>
+              <p>三个模型在同一条边界用例上全错，差点把用例改掉；做了控制变量归因实验（同用例同模型只换提示词版本），结果 0/3 → 3/3，证明是基础版提示词对分类边界定义不清——先归因，再动手。另一个发现：准确率打平时差异全在成本，Gemma 平均 24 秒/条，推理模型 Qwen 平均 153 秒/条。</p>
+            </div>
+          </div>
+
+          <div class="project-links">
+            <span class="links-label">链接：</span>
+            <a href="#archive" class="project-link">实验总结（本站档案区）</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="#" class="project-link link-pending" data-pending-repo="true">源码（GitHub，待建仓）</a>
+          </div>
+        </article>
+
+        <!-- 项目 4：RAGDesk -->
+        <article class="project-card">
+          <div class="project-header">
+            <span class="project-index">04</span>
+            <div class="project-title-group">
+              <h3 class="project-name">RAGDesk</h3>
+              <p class="project-tagline">企业知识库 RAG 问答助手</p>
+            </div>
+          </div>
+
+          <ul class="tech-tags" aria-label="技术栈">
+            <li>FastAPI</li>
+            <li>Chroma 向量库</li>
+            <li>bge-small-zh 本地 embedding</li>
+            <li>经网关调用生成模型</li>
+          </ul>
+
+          <div class="project-details">
+            <div class="detail-block">
+              <h4>我做了什么</h4>
+              <p>把 12 篇 IT 帮助台 SOP 文档做成可问答的知识库：按标题层级切分（53 个 chunk）、向量入库、检索 top-4 拼上下文生成，答案强制带引用编号、可溯源到文档章节。</p>
+            </div>
+            <div class="detail-block detail-metrics">
+              <h4>量化结果</h4>
+              <p>防幻觉三道防线均有实测——完全库外问题相似度 0.236 被阈值直接拒答（不调模型）；域内库外问题（相似度 0.547 越过阈值）被生成侧约束严格拒答；库内问题引用 [1]–[4] 与原文逐条核对属实。8 项离线单测全过。</p>
+            </div>
+            <div class="detail-block detail-pitfall">
+              <h4>踩过的坑</h4>
+              <p>原默认生成模型是推理模型，长上下文下三次撞上网关上游约 140 秒超时上限（503）；加输出上限排除「太长」因素后确认是生成速度问题，换快模型后 73 秒返回完整答案。结论：按环节选模型——检索用小模型、生成用快模型。选型前还实测确认了网关 48 个模型里没有 embedding 模型，才定下本地 embedding 方案。</p>
+            </div>
+          </div>
+
+          <div class="project-links">
+            <span class="links-label">链接：</span>
+            <a href="#archive" class="project-link">实验总结（本站档案区）</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="#" class="project-link link-pending" data-pending-repo="true">源码（GitHub，待建仓）</a>
+          </div>
+        </article>
+
+        <!-- 项目 5：P6 -->
+        <article class="project-card">
+          <div class="project-header">
+            <span class="project-index">05</span>
+            <div class="project-title-group">
+              <h3 class="project-name">P6</h3>
+              <p class="project-tagline">网站与 API 分层监控告警</p>
+            </div>
+          </div>
+
+          <ul class="tech-tags" aria-label="技术栈">
+            <li>Python</li>
+            <li>分层探活</li>
+            <li>告警状态机</li>
+          </ul>
+
+          <div class="project-details">
+            <div class="detail-block">
+              <h4>我做了什么</h4>
+              <p>对网站与 API 做分层监控与告警：可用性、延迟与状态码分层判定，告警侧做状态翻转抑制——同一故障在 60 秒窗口内反复抖动只报一次，避免告警风暴。</p>
+            </div>
+            <div class="detail-block detail-metrics">
+              <h4>量化结果</h4>
+              <p>网络编程课程六个项目中权重最高（30%）的压轴项目，已个人独立完成。</p>
+            </div>
+            <div class="detail-block detail-pitfall">
+              <h4>踩过的坑</h4>
+              <p>监控系统最先被投诉的往往不是漏报，而是抖动时的重复告警——先把抑制和状态机做对，再谈指标覆盖。</p>
+            </div>
+          </div>
+
+          <div class="project-links">
+            <span class="links-label">链接：</span>
+            <span class="link-note">课程项目，无公开演示（可当面讲解设计）</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <h2 class="section-title">技能</h2>
+        <span class="section-note">（只列有项目背书的）</span>
+      </div>
+
+      <div class="skills-list">
+        <div class="skill-row">
+          <div class="skill-category">后端与实时系统</div>
+          <div class="skill-items">Python asyncio、WebSocket、FastAPI、Nginx 部署与 HTTPS</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-category">LLM 应用</div>
+          <div class="skill-items">提示词评测（矩阵测试/校验器链/归因实验）、RAG（切分/向量检索/防幻觉）、多模型网关聚合</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-category">数据与工具</div>
+          <div class="skill-items">MySQL、Shell、Git、pytest</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-category">安全动手</div>
+          <div class="skill-items">Splunk 日志检测、LimaCharlie 规则（见安全版作品集）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实验档案 -->
+    <section id="archive" class="section">
+      <div class="section-head">
+        <h2 class="section-title">实验档案</h2>
+      </div>
+
+      <ul class="archive-list">
+        <li class="archive-item">
+          《LLM 项目实验总结（2026-11-25）》— PromptLab 与 RAGDesk 全部实验数据与方法论
+        </li>
+        <li class="archive-item">
+          PromptLab 各轮 HTML 评测报告 · RAGDesk README 与冒烟记录
+        </li>
+      </ul>
+    </section>
+
+    <!-- 关于 -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <h2 class="section-title">关于</h2>
+      </div>
+
+      <div class="about-card">
+        <p>
+          四川师范大学网络工程专业 2028 届。方向是后端开发与 LLM 应用工程，网络与安全的底子来自专业课程和动手演练。语言：英语六级 477，日语在学（目标 2027 年 JLPT N2）。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <span>郭锦鹏</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="mailto:guojinpeng666666@gmail.com">guojinpeng666666@gmail.com</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://github.com/guojinpeng666666-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://www.linkedin.com/in/jinpeng-guo-807a7543a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <a href="#top" class="back-top">返回顶部 ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
